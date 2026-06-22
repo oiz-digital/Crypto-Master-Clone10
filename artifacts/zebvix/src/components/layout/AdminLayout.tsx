@@ -10,7 +10,7 @@ import {
   Lock, Code2, HardDrive, Shield, ChevronDown, Layers,
   BookOpen, BarChart2, Globe, Key, Wrench, RefreshCw, Search,
   UserCheck, AlertTriangle, DollarSign, Briefcase, Network, Server,
-  Link2, SquareStack, Fuel
+  Link2, SquareStack, Fuel, Rocket, Building2
 } from "lucide-react";
 
 type NavItem = {
@@ -59,6 +59,18 @@ const adminLinks: NavGroup[] = [
       { href: "/admin/fees", label: "Fees", icon: Percent },
       { href: "/admin/vip", label: "VIP Levels", icon: Crown },
       { href: "/admin/referrals", label: "Referrals", icon: Gift },
+    ]
+  },
+  {
+    group: "Advanced Trading", links: [
+      { href: "/admin/trading-controls", label: "Trading Controls", icon: Wrench },
+      { href: "/admin/earn", label: "Earn & Staking", icon: TrendingUp },
+      { href: "/admin/copy-trading", label: "Copy Trading", icon: SquareStack },
+      { href: "/admin/ai-trading", label: "AI Trading", icon: Cpu },
+      { href: "/admin/launchpad", label: "Launchpad", icon: Rocket },
+      { href: "/admin/p2p", label: "P2P Trading", icon: ArrowUpRight },
+      { href: "/admin/otc", label: "OTC Desk", icon: Briefcase },
+      { href: "/admin/institution", label: "Institutional", icon: Building2 },
     ]
   },
   {

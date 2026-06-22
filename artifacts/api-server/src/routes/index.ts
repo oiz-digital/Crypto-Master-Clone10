@@ -38,6 +38,23 @@ import listingRouter from "./listing";
 import adminBlockchainRouter from "./admin-blockchain";
 import adminNodesRouter from "./admin-nodes";
 import adminCoinsBlockchainRouter from "./admin-coins-blockchain";
+import adminAdvancedRouter from "./admin-advanced";
+// Advanced Trading
+import futuresRouter from "./futures";
+import marginRouter from "./margin";
+import earnRouter from "./earn";
+import stakingRouter from "./staking";
+import copyTradingRouter from "./copy-trading";
+import aiTradingRouter from "./ai-trading";
+import launchpadRouter from "./launchpad";
+import p2pRouter from "./p2p";
+import otcRouter from "./otc";
+import vipRouter from "./vip";
+import institutionRouter from "./institution";
+import alertsRouter from "./alerts";
+import portfolioRouter from "./portfolio";
+import leaderboardRouter from "./leaderboard";
+import insightsRouter from "./insights";
 
 const router: IRouter = Router();
 
@@ -80,5 +97,22 @@ router.use("/v1/listing", listingRouter);
 router.use("/v1/admin/blockchain", adminBlockchainRouter);
 router.use("/v1/admin/node", adminNodesRouter);
 router.use("/v1/admin/coin", adminCoinsBlockchainRouter);
+router.use("/v1/admin/advanced", adminAdvancedRouter);
+// Advanced Trading routes
+router.use("/v1/futures", futuresRouter);
+router.use("/v1/margin", marginRouter);
+router.use("/v1/earn", earnRouter);
+router.use("/v1/staking", stakingRouter);
+router.use("/v1/copy", copyTradingRouter);
+router.use("/v1/ai", aiTradingRouter);
+router.use("/v1/launchpad", launchpadRouter);
+router.use("/v1/p2p", p2pRouter);
+router.use("/v1/otc", otcRouter);
+router.use("/v1/vip", vipRouter);
+router.use("/v1/institution", institutionRouter);
+router.use("/v1/alerts", alertsRouter);
+router.use("/v1/portfolio", portfolioRouter);
+router.use("/v1/leaderboard", leaderboardRouter);
+router.use("/v1/insights", insightsRouter);
 
 export default router;

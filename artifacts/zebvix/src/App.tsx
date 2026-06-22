@@ -27,6 +27,23 @@ import WithdrawPage from '@/pages/withdraw';
 import AddressBookPage from '@/pages/address-book';
 import ListingPage from '@/pages/listing';
 
+// Advanced Trading
+import FuturesPage from '@/pages/futures';
+import MarginPage from '@/pages/margin';
+import EarnPage from '@/pages/earn';
+import StakingPage from '@/pages/staking';
+import CopyTradingPage from '@/pages/copy-trading';
+import AiTradingPage from '@/pages/ai-trading';
+import LaunchpadPage from '@/pages/launchpad';
+import P2PPage from '@/pages/p2p';
+import OtcPage from '@/pages/otc';
+import VipPage from '@/pages/vip';
+import InstitutionPage from '@/pages/institution';
+import AlertsPage from '@/pages/alerts';
+import LeaderboardPage from '@/pages/leaderboard';
+import InsightsPage from '@/pages/insights';
+
+// Admin pages
 import AdminDashboard from '@/pages/admin/dashboard';
 import AdminUsers from '@/pages/admin/users';
 import AdminUserDetail from '@/pages/admin/user-detail';
@@ -50,7 +67,6 @@ import AdminSurveillancePage from '@/pages/admin/surveillance';
 import AdminCompliancePage from '@/pages/admin/compliance';
 import AdminHealthPage from '@/pages/admin/health';
 import AdminSystemPage from '@/pages/admin/system';
-
 import AdminRoles from '@/pages/admin/roles';
 import AdminKYC from '@/pages/admin/kyc';
 import AdminCoins from '@/pages/admin/coins';
@@ -65,6 +81,16 @@ import AdminDeveloper from '@/pages/admin/developer';
 import AdminBackups from '@/pages/admin/backups';
 import AdminMonitoring from '@/pages/admin/monitoring';
 import AdminCms from '@/pages/admin/cms';
+
+// Admin Advanced Trading
+import AdminEarnAdminPage from '@/pages/admin/earn-admin';
+import AdminCopyAdminPage from '@/pages/admin/copy-admin';
+import AdminAiAdminPage from '@/pages/admin/ai-admin';
+import AdminLaunchpadAdminPage from '@/pages/admin/launchpad-admin';
+import AdminP2pAdminPage from '@/pages/admin/p2p-admin';
+import AdminOtcAdminPage from '@/pages/admin/otc-admin';
+import AdminInstitutionAdminPage from '@/pages/admin/institution-admin';
+import AdminTradingControlsPage from '@/pages/admin/trading-controls';
 
 // Blockchain admin pages
 import AdminBlockchainPage from '@/pages/admin/blockchain';
@@ -81,7 +107,6 @@ import SupportPage from '@/pages/support';
 import SettingsPage from '@/pages/settings';
 import DownloadPage from '@/pages/download';
 import KycPage from '@/pages/kyc';
-
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -147,6 +172,46 @@ function Router() {
       <Route path="/kyc">
         <ProtectedRoute><KycPage /></ProtectedRoute>
       </Route>
+
+      {/* Advanced Trading Routes */}
+      <Route path="/futures">
+        <ProtectedRoute><FuturesPage /></ProtectedRoute>
+      </Route>
+      <Route path="/margin">
+        <ProtectedRoute><MarginPage /></ProtectedRoute>
+      </Route>
+      <Route path="/earn">
+        <ProtectedRoute><EarnPage /></ProtectedRoute>
+      </Route>
+      <Route path="/staking">
+        <ProtectedRoute><StakingPage /></ProtectedRoute>
+      </Route>
+      <Route path="/copy-trading">
+        <ProtectedRoute><CopyTradingPage /></ProtectedRoute>
+      </Route>
+      <Route path="/ai-trading">
+        <ProtectedRoute><AiTradingPage /></ProtectedRoute>
+      </Route>
+      <Route path="/launchpad">
+        <ProtectedRoute><LaunchpadPage /></ProtectedRoute>
+      </Route>
+      <Route path="/p2p">
+        <ProtectedRoute><P2PPage /></ProtectedRoute>
+      </Route>
+      <Route path="/otc">
+        <ProtectedRoute><OtcPage /></ProtectedRoute>
+      </Route>
+      <Route path="/vip">
+        <ProtectedRoute><VipPage /></ProtectedRoute>
+      </Route>
+      <Route path="/institution">
+        <ProtectedRoute><InstitutionPage /></ProtectedRoute>
+      </Route>
+      <Route path="/alerts">
+        <ProtectedRoute><AlertsPage /></ProtectedRoute>
+      </Route>
+      <Route path="/leaderboard" component={LeaderboardPage} />
+      <Route path="/insights" component={InsightsPage} />
 
       {/* Public pages */}
       <Route path="/download" component={DownloadPage} />
@@ -262,6 +327,32 @@ function Router() {
       </Route>
       <Route path="/admin/backups">
         <ProtectedRoute adminOnly><AdminBackups /></ProtectedRoute>
+      </Route>
+
+      {/* Admin Advanced Trading Routes */}
+      <Route path="/admin/earn">
+        <ProtectedRoute adminOnly><AdminEarnAdminPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/copy-trading">
+        <ProtectedRoute adminOnly><AdminCopyAdminPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/ai-trading">
+        <ProtectedRoute adminOnly><AdminAiAdminPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/launchpad">
+        <ProtectedRoute adminOnly><AdminLaunchpadAdminPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/p2p">
+        <ProtectedRoute adminOnly><AdminP2pAdminPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/otc">
+        <ProtectedRoute adminOnly><AdminOtcAdminPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/institution">
+        <ProtectedRoute adminOnly><AdminInstitutionAdminPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/trading-controls">
+        <ProtectedRoute adminOnly><AdminTradingControlsPage /></ProtectedRoute>
       </Route>
 
       {/* Admin Blockchain Routes */}

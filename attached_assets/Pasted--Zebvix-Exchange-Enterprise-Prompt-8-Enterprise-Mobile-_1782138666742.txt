@@ -1,0 +1,632 @@
+# Zebvix Exchange Enterprise Prompt 8
+# Enterprise Mobile Backend + Flutter API + Push Notifications + App Management + Device Ecosystem
+
+Continue the existing Zebvix Exchange project.
+
+Do NOT regenerate previous modules.
+
+Only implement the complete Enterprise Mobile Backend Architecture for Android and iOS.
+
+This prompt is dedicated to Flutter Mobile Applications, Mobile APIs, Device Security, Push Notifications, App Version Management, Deep Linking, QR Login, Mobile Wallet Experience, and Mobile Administration.
+
+Everything must integrate seamlessly with Prompts 1–7.
+
+Everything must be configurable from the Admin Panel.
+
+Generate production-quality enterprise code only.
+
+====================================================
+MOBILE APPLICATION
+====================================================
+
+Support
+
+Android
+
+iOS
+
+Tablet
+
+Foldable Devices
+
+Responsive Layout
+
+Offline Ready
+
+Low Bandwidth Mode
+
+Accessibility
+
+====================================================
+MOBILE AUTHENTICATION
+====================================================
+
+Support
+
+Email Login
+
+Mobile Login
+
+OTP Login
+
+Password Login
+
+JWT
+
+Refresh Token
+
+Device Registration
+
+Device Verification
+
+Trusted Device
+
+Multiple Device Login
+
+QR Login
+
+====================================================
+BIOMETRIC SECURITY
+====================================================
+
+Architecture Ready
+
+Fingerprint
+
+Face ID
+
+Android Biometrics
+
+iOS FaceID
+
+PIN Lock
+
+Pattern Lock
+
+Auto Lock
+
+Session Timeout
+
+====================================================
+DEVICE MANAGEMENT
+====================================================
+
+Register Device
+
+Device Name
+
+Device Model
+
+Manufacturer
+
+OS Version
+
+App Version
+
+Device Token
+
+Push Token
+
+Trusted Device
+
+Block Device
+
+Logout Device
+
+====================================================
+APP VERSION MANAGEMENT
+====================================================
+
+Admin can configure
+
+Latest Version
+
+Minimum Version
+
+Force Update
+
+Optional Update
+
+Maintenance Version
+
+Beta Version
+
+Release Notes
+
+Store URL
+
+====================================================
+PUSH NOTIFICATIONS
+====================================================
+
+Support
+
+Firebase Cloud Messaging
+
+Apple Push Notification
+
+Huawei Push Placeholder
+
+Browser Push
+
+In-App Notification
+
+====================================================
+NOTIFICATION TYPES
+====================================================
+
+Order Filled
+
+Order Cancelled
+
+Deposit Success
+
+Deposit Failed
+
+Withdrawal Success
+
+Withdrawal Failed
+
+Price Alert
+
+Security Alert
+
+Login Alert
+
+KYC Update
+
+Announcement
+
+Referral Reward
+
+Earn Reward
+
+Launchpad
+
+VIP Upgrade
+
+Maintenance
+
+====================================================
+NOTIFICATION MANAGEMENT
+====================================================
+
+Admin can
+
+Create Notification
+
+Schedule Notification
+
+Broadcast Notification
+
+Target Users
+
+Target Country
+
+Target Device
+
+Notification Templates
+
+Notification History
+
+Retry
+
+Analytics
+
+====================================================
+QR CODE
+====================================================
+
+Generate
+
+Deposit QR
+
+Withdrawal QR
+
+Referral QR
+
+Login QR
+
+Wallet QR
+
+Share QR
+
+====================================================
+MOBILE WALLET
+====================================================
+
+Portfolio
+
+Spot Wallet
+
+Funding Wallet
+
+Transfer
+
+Deposit
+
+Withdraw
+
+Transaction History
+
+QR Deposit
+
+Favorite Coins
+
+Hide Balance
+
+====================================================
+MARKETS
+====================================================
+
+Live Markets
+
+Favorite Markets
+
+Trending
+
+Top Gainers
+
+Top Losers
+
+Market Categories
+
+Search
+
+Filter
+
+Watchlist
+
+====================================================
+TRADING
+====================================================
+
+Professional Mobile Trading
+
+TradingView
+
+Order Book
+
+Depth Chart
+
+Recent Trades
+
+Buy
+
+Sell
+
+Limit
+
+Market
+
+Stop
+
+Portfolio
+
+Open Orders
+
+History
+
+====================================================
+HOME DASHBOARD
+====================================================
+
+Portfolio
+
+Today's PNL
+
+Assets
+
+Wallet
+
+Quick Actions
+
+Announcements
+
+Trending Coins
+
+Recent Trades
+
+Recent Orders
+
+Referral
+
+News Placeholder
+
+====================================================
+PROFILE
+====================================================
+
+Avatar
+
+Personal Info
+
+Language
+
+Currency
+
+Timezone
+
+Security
+
+Notifications
+
+Devices
+
+Sessions
+
+API Keys
+
+====================================================
+SETTINGS
+====================================================
+
+Theme
+
+Dark
+
+Light
+
+System
+
+Language
+
+Currency
+
+Notification Settings
+
+Security
+
+Privacy
+
+====================================================
+DOWNLOAD CENTER
+====================================================
+
+Android APK
+
+Google Play
+
+Apple App Store
+
+Windows Placeholder
+
+macOS Placeholder
+
+Linux Placeholder
+
+QR Download
+
+====================================================
+DEEP LINKING
+====================================================
+
+Support
+
+Trading Pair
+
+Referral
+
+Announcement
+
+Wallet
+
+Deposit
+
+Withdrawal
+
+Launchpad
+
+P2P
+
+Copy Trading
+
+====================================================
+APP SECURITY
+====================================================
+
+SSL Pinning Ready
+
+Certificate Validation
+
+Encrypted Storage
+
+Secure Token Storage
+
+Root Detection Placeholder
+
+Jailbreak Detection Placeholder
+
+Screen Capture Protection Placeholder
+
+====================================================
+MOBILE API
+====================================================
+
+Create
+
+/api/v1/mobile/auth
+
+/api/v1/mobile/user
+
+/api/v1/mobile/profile
+
+/api/v1/mobile/dashboard
+
+/api/v1/mobile/market
+
+/api/v1/mobile/trade
+
+/api/v1/mobile/wallet
+
+/api/v1/mobile/notification
+
+/api/v1/mobile/device
+
+/api/v1/mobile/version
+
+/api/v1/mobile/settings
+
+/api/v1/mobile/referral
+
+====================================================
+ADMIN MOBILE CENTER
+====================================================
+
+Dashboard
+
+Connected Devices
+
+Online Devices
+
+App Versions
+
+Force Update
+
+Push Notifications
+
+Crash Reports Placeholder
+
+Analytics
+
+Downloads
+
+Device Logs
+
+Blocked Devices
+
+Trusted Devices
+
+====================================================
+ANALYTICS
+====================================================
+
+Daily Active Users
+
+Monthly Active Users
+
+Device Types
+
+Android Versions
+
+iOS Versions
+
+Crash Rate Placeholder
+
+Retention
+
+Sessions
+
+Average Usage
+
+Push Delivery
+
+====================================================
+DATABASE
+====================================================
+
+Create
+
+mobile_devices
+
+device_sessions
+
+push_tokens
+
+mobile_versions
+
+mobile_notifications
+
+notification_history
+
+download_logs
+
+deep_links
+
+app_settings
+
+Everything
+
+UUID
+
+Indexes
+
+Foreign Keys
+
+Soft Delete
+
+Audit Fields
+
+====================================================
+WEBSOCKET
+====================================================
+
+Live Prices
+
+Live Orders
+
+Live Wallet
+
+Live Portfolio
+
+Live Notifications
+
+Reconnect
+
+Heartbeat
+
+====================================================
+UI
+====================================================
+
+Premium Mobile UI
+
+Material 3
+
+Cupertino
+
+Adaptive Layout
+
+Glassmorphism
+
+Dark Theme
+
+Light Theme
+
+Smooth Animations
+
+60 FPS
+
+====================================================
+PERFORMANCE
+====================================================
+
+Lazy Loading
+
+Offline Cache
+
+Image Cache
+
+API Cache
+
+Background Sync
+
+Optimized Rendering
+
+Battery Optimization
+
+Network Optimization
+
+====================================================
+IMPORTANT
+====================================================
+
+Everything must be configurable from the Admin Panel.
+
+All mobile settings, app versions, notifications, security policies, feature flags, maintenance mode, downloads, deep links, and update rules must be editable without changing code.
+
+Generate only enterprise-grade production code.
+
+Do not generate demo applications.
+
+The mobile backend must integrate seamlessly with Prompts 1–7 and provide a world-class Flutter backend foundation suitable for millions of users.
