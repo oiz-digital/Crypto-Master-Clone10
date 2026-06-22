@@ -55,6 +55,11 @@ import alertsRouter from "./alerts";
 import portfolioRouter from "./portfolio";
 import leaderboardRouter from "./leaderboard";
 import insightsRouter from "./insights";
+import mobileRouter from "./mobile";
+import mobileDeviceRouter from "./mobile-device";
+import mobileVersionRouter from "./mobile-version";
+import mobileNotificationRouter from "./mobile-notification";
+import adminMobileRouter from "./admin-mobile";
 
 const router: IRouter = Router();
 
@@ -114,5 +119,11 @@ router.use("/v1/alerts", alertsRouter);
 router.use("/v1/portfolio", portfolioRouter);
 router.use("/v1/leaderboard", leaderboardRouter);
 router.use("/v1/insights", insightsRouter);
+// Mobile API
+router.use("/v1/mobile", mobileRouter);
+router.use("/v1/mobile/device", mobileDeviceRouter);
+router.use("/v1/mobile/version", mobileVersionRouter);
+router.use("/v1/mobile/notification", mobileNotificationRouter);
+router.use("/v1/admin/mobile", adminMobileRouter);
 
 export default router;

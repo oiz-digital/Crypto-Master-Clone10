@@ -10,7 +10,7 @@ import {
   Lock, Code2, HardDrive, Shield, ChevronDown, Layers,
   BookOpen, BarChart2, Globe, Key, Wrench, RefreshCw, Search,
   UserCheck, AlertTriangle, DollarSign, Briefcase, Network, Server,
-  Link2, SquareStack, Fuel, Rocket, Building2
+  Link2, SquareStack, Fuel, Rocket, Building2, Smartphone, PackageCheck
 } from "lucide-react";
 
 type NavItem = {
@@ -115,6 +115,14 @@ const adminLinks: NavGroup[] = [
       { href: "/admin/blockchain/listings", label: "Listing Requests", icon: TrendingUp },
       { href: "/admin/blockchain/gas", label: "Gas Monitor", icon: Fuel },
       { href: "/admin/blockchain/logs", label: "Chain Logs", icon: Database },
+    ]
+  },
+  {
+    group: "Mobile Center", links: [
+      { href: "/admin/mobile-center", label: "Mobile Dashboard", icon: Smartphone },
+      { href: "/admin/mobile-devices", label: "Devices", icon: Cpu },
+      { href: "/admin/mobile-push", label: "Push Notifications", icon: Bell },
+      { href: "/admin/mobile-versions", label: "App Versions", icon: PackageCheck },
     ]
   },
   {

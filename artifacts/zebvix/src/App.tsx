@@ -102,6 +102,10 @@ import AdminBlockchainTreasuryPage from '@/pages/admin/blockchain-treasury';
 import AdminBlockchainListingsPage from '@/pages/admin/blockchain-listings';
 import AdminBlockchainGasPage from '@/pages/admin/blockchain-gas';
 import AdminBlockchainLogsPage from '@/pages/admin/blockchain-logs';
+import AdminMobileCenterPage from '@/pages/admin/mobile-center';
+import AdminMobileDevicesPage from '@/pages/admin/mobile-devices';
+import AdminMobilePushPage from '@/pages/admin/mobile-push';
+import AdminMobileVersionsPage from '@/pages/admin/mobile-versions';
 
 import SupportPage from '@/pages/support';
 import SettingsPage from '@/pages/settings';
@@ -382,6 +386,18 @@ function Router() {
       </Route>
       <Route path="/admin/blockchain/logs">
         <ProtectedRoute adminOnly><AdminBlockchainLogsPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/mobile-center">
+        <ProtectedRoute adminOnly><AdminMobileCenterPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/mobile-devices">
+        <ProtectedRoute adminOnly><AdminMobileDevicesPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/mobile-push">
+        <ProtectedRoute adminOnly><AdminMobilePushPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/mobile-versions">
+        <ProtectedRoute adminOnly><AdminMobileVersionsPage /></ProtectedRoute>
       </Route>
 
       <Route component={NotFound} />
