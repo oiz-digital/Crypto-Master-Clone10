@@ -61,7 +61,7 @@ router.get("/:symbol", async (req, res) => {
       .select()
       .from(coinsTable)
       .where(eq(coinsTable.symbol, symbol));
-    if (!coin) return res.status(404).json({ error: "Coin not found" });
+    if (!coin) return void res.status(404).json({ error: "Coin not found" });
 
     const [details] = await db
       .select()

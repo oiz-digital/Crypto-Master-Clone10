@@ -9,7 +9,7 @@ import {
   coinNetworksTable, blockConfirmationsTable, blockchainLogsTable, coinsTable,
 } from "@workspace/db";
 import { eq, and, desc, isNull, asc } from "drizzle-orm";
-import { requireAuth } from "../middlewares/auth.middleware";
+import { requireAuth, AuthRequest } from "../middlewares/auth.middleware";
 import { generateDepositAddress } from "../blockchain/utils/address";
 import { z } from "zod";
 
@@ -19,14 +19,14 @@ router.use(requireAuth);
 // GET /api/v1/deposit/address/:coin/:network — get or generate a deposit address
 router.get("/address/:coin/:network", async (req, res) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.userId!;
     const coin = req.params.coin.toUpperCase();
     const networkSlug = req.params.network.toLowerCase();
 
     // Validate coin exists
     const [coinRow] = await db.select().from(coinsTable).where(eq(coinsTable.symbol, coin));
     if (!coinRow || !coinRow.isActive) {
-      return res.status(404).json({ error: "Coin not found or inactive" });
+      return void res.status(404).json({ error: "Coin not found or inactive" });
     }
 
     // Validate network
@@ -35,7 +35,7 @@ router.get("/address/:coin/:network", async (req, res) => {
       .from(blockchainNetworksTable)
       .where(and(eq(blockchainNetworksTable.slug, networkSlug), isNull(blockchainNetworksTable.deletedAt)));
     if (!network || !network.isActive || network.isMaintenanceMode) {
-      return res.status(404).json({ error: "Network not found, disabled, or in maintenance" });
+      return void res.status(404).json({ error: "Network not found, disabled, or in maintenance" });
     }
 
     // Check coin is supported on this network
@@ -50,7 +50,7 @@ router.get("/address/:coin/:network", async (req, res) => {
         isNull(coinNetworksTable.deletedAt),
       ));
     if (!coinNet) {
-      return res.status(400).json({ error: "Coin deposits not supported on this network" });
+      return void res.status(400).json({ error: "Coin deposits not supported on this network" });
     }
 
     // Look for existing active deposit address
@@ -69,7 +69,7 @@ router.get("/address/:coin/:network", async (req, res) => {
       .limit(1);
 
     if (existing) {
-      return res.json({
+      return void res.json({
         address: existing.address,
         tag: existing.tag,
         network: {
@@ -149,7 +149,7 @@ router.get("/address/:coin/:network", async (req, res) => {
 // GET /api/v1/deposit/history — user deposit history
 router.get("/history", async (req, res) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.userId!;
     const limit = Math.min(parseInt(String(req.query.limit ?? "50")), 200);
     const offset = parseInt(String(req.query.offset ?? "0"));
 
@@ -171,13 +171,13 @@ router.get("/history", async (req, res) => {
 // GET /api/v1/deposit/:id — single deposit
 router.get("/:id", async (req, res) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.userId!;
     const [deposit] = await db
       .select()
       .from(depositRequestsTable)
       .where(and(eq(depositRequestsTable.id, req.params.id), eq(depositRequestsTable.userId, userId)));
 
-    if (!deposit) return res.status(404).json({ error: "Deposit not found" });
+    if (!deposit) return void res.status(404).json({ error: "Deposit not found" });
 
     // Fetch confirmation info if txHash exists
     let confirmation = null;

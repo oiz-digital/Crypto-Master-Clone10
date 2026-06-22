@@ -63,7 +63,7 @@ router.put("/:id", async (req, res) => {
       .set({ ...updates, updatedAt: new Date() })
       .where(and(eq(blockchainNodesTable.id, req.params.id), isNull(blockchainNodesTable.deletedAt)))
       .returning();
-    if (!node) return res.status(404).json({ error: "Node not found" });
+    if (!node) return void res.status(404).json({ error: "Node not found" });
     res.json({ node });
   } catch (e) {
     req.log.error(e);
@@ -97,10 +97,10 @@ router.post("/:id/ping", async (req, res) => {
       .leftJoin(blockchainNetworksTable, eq(blockchainNetworksTable.id, blockchainNodesTable.networkId))
       .where(and(eq(blockchainNodesTable.id, req.params.id), isNull(blockchainNodesTable.deletedAt)));
 
-    if (!node) return res.status(404).json({ error: "Node not found" });
+    if (!node) return void res.status(404).json({ error: "Node not found" });
 
     if (!node.networkSlug || !BlockchainGateway.has(node.networkSlug)) {
-      return res.json({ status: "unknown", message: "No adapter registered for this network" });
+      return void res.json({ status: "unknown", message: "No adapter registered for this network" });
     }
 
     const adapter = BlockchainGateway.get(node.networkSlug)!;

@@ -20,7 +20,7 @@ router.get("/ads", async (req, res) => {
 
 router.get("/ads/:id", async (req, res) => {
   const [ad] = await db.select().from(p2pAdsTable).where(eq(p2pAdsTable.id, req.params.id));
-  if (!ad) return res.status(404).json({ error: "Ad not found" });
+  if (!ad) return void res.status(404).json({ error: "Ad not found" });
   res.json({ ad });
 });
 
@@ -42,7 +42,7 @@ router.post("/ads", async (req: AuthRequest, res) => {
     terms: z.string().optional(),
   }).parse(req.body);
 
-  const [ad] = await db.insert(p2pAdsTable).values({ userId: req.user!.id, ...body, paymentMethods: body.paymentMethods ?? [] }).returning();
+  const [ad] = await db.insert(p2pAdsTable).values({ userId: req.userId!, ...body, paymentMethods: body.paymentMethods ?? [] }).returning();
   res.json({ ad });
 });
 
@@ -54,11 +54,11 @@ router.post("/orders", async (req: AuthRequest, res) => {
   }).parse(req.body);
 
   const [ad] = await db.select().from(p2pAdsTable).where(eq(p2pAdsTable.id, body.adId));
-  if (!ad || !ad.isActive) return res.status(404).json({ error: "Ad not found" });
+  if (!ad || !ad.isActive) return void res.status(404).json({ error: "Ad not found" });
 
   const fiatAmount = (parseFloat(body.cryptoAmount) * parseFloat(ad.price)).toFixed(2);
-  const buyerId = ad.adType === "sell" ? req.user!.id : ad.userId;
-  const sellerId = ad.adType === "sell" ? ad.userId : req.user!.id;
+  const buyerId = ad.adType === "sell" ? req.userId! : ad.userId;
+  const sellerId = ad.adType === "sell" ? ad.userId : req.userId!;
   const paymentDeadline = new Date(Date.now() + (ad.paymentWindow ?? 15) * 60000);
 
   const [order] = await db.insert(p2pOrdersTable).values({
@@ -71,7 +71,7 @@ router.post("/orders", async (req: AuthRequest, res) => {
 });
 
 router.get("/orders", async (req: AuthRequest, res) => {
-  const userId = req.user!.id;
+  const userId = req.userId!;
   const orders = await db.select().from(p2pOrdersTable)
     .where(eq(p2pOrdersTable.buyerId, userId))
     .orderBy(desc(p2pOrdersTable.createdAt)).limit(50);
@@ -81,18 +81,18 @@ router.get("/orders", async (req: AuthRequest, res) => {
 router.patch("/orders/:id/paid", async (req: AuthRequest, res) => {
   const [o] = await db.update(p2pOrdersTable)
     .set({ status: "paid", paidAt: new Date(), updatedAt: new Date() })
-    .where(and(eq(p2pOrdersTable.id, req.params.id), eq(p2pOrdersTable.buyerId, req.user!.id)))
+    .where(and(eq(p2pOrdersTable.id, req.params.id), eq(p2pOrdersTable.buyerId, req.userId!)))
     .returning();
-  if (!o) return res.status(404).json({ error: "Order not found" });
+  if (!o) return void res.status(404).json({ error: "Order not found" });
   res.json({ order: o });
 });
 
 router.patch("/orders/:id/release", async (req: AuthRequest, res) => {
   const [o] = await db.update(p2pOrdersTable)
     .set({ status: "completed", releasedAt: new Date(), updatedAt: new Date() })
-    .where(and(eq(p2pOrdersTable.id, req.params.id), eq(p2pOrdersTable.sellerId, req.user!.id)))
+    .where(and(eq(p2pOrdersTable.id, req.params.id), eq(p2pOrdersTable.sellerId, req.userId!)))
     .returning();
-  if (!o) return res.status(404).json({ error: "Order not found" });
+  if (!o) return void res.status(404).json({ error: "Order not found" });
   res.json({ order: o });
 });
 

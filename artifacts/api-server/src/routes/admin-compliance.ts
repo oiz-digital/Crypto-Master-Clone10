@@ -189,7 +189,7 @@ router.get("/users/:userId/risk-profile", async (req: AuthRequest, res: Response
   // Compute aggregate risk score
   const openCritical = cases.filter(c => c.riskLevel === "critical" && c.status !== "closed").length;
   const openHigh = cases.filter(c => c.riskLevel === "high" && c.status !== "closed").length;
-  const riskScore = Math.min(100, openCritical * 30 + openHigh * 15 + (user.isFrozen ? 50 : 0));
+  const riskScore = Math.min(100, openCritical * 30 + openHigh * 15 + (user.status === "suspended" || user.status === "banned" ? 50 : 0));
 
   res.json({ user, kyc, cases, feeOverride, computedRiskScore: riskScore });
 });

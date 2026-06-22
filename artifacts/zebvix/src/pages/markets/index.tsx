@@ -15,7 +15,7 @@ type Category = "all" | "favorites" | "gainers" | "losers" | "trending" | "new";
 const DEMO_FAVORITES = new Set(["BTCUSDT", "ETHUSDT", "SOLUSDT"]);
 
 export default function MarketsPage() {
-  const { data: tickers, isLoading } = useListTickers({ query: { refetchInterval: 5000 } });
+  const { data: tickers, isLoading } = useListTickers({ query: { refetchInterval: 5000 } as any });
   const { data: trending } = useGetTrendingCoins();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<Category>("all");

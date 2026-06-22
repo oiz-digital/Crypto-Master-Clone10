@@ -58,7 +58,7 @@ router.get("/snapshot", async (_req: AuthRequest, res: Response): Promise<void> 
     system: { cpuPercent: cpuPct, ramUsedMb: ramUsedMb.toFixed(1), heapUsedMb: heapMb.toFixed(1), heapTotalMb: heapTotalMb.toFixed(1), uptimeSec },
     database: dbStatus,
     engine: { ordersPerSec: engineStats.ordersPerSecond ?? 0, tradesPerSec: engineStats.tradesPerSecond ?? 0, matchingLatencyUs: engineStats.avgMatchingLatencyUs ?? 0, totalOrders: engineStats.totalOrdersProcessed ?? 0 },
-    websocket: { connections: wsStats.totalConnections ?? 0, sessions: wsStats.activeSessions ?? 0 },
+    websocket: { connections: (wsStats as any).wsConnections ?? (wsStats as any).totalConnections ?? 0, sessions: (wsStats as any).sessions ?? (wsStats as any).activeSessions ?? 0 },
     health: {
       score: dbStatus.healthy ? (cpuPct < 80 ? 100 : 70) : 40,
       status: dbStatus.healthy ? (cpuPct < 80 ? "healthy" : "degraded") : "critical",
@@ -70,7 +70,7 @@ router.get("/snapshot", async (_req: AuthRequest, res: Response): Promise<void> 
     cpuPercent: cpuPct.toFixed(2), ramUsedMb: ramUsedMb.toFixed(2),
     ramTotalMb: (heapTotalMb).toFixed(2), ramPercent: ((heapMb / heapTotalMb) * 100).toFixed(2),
     dbHealthy: dbStatus.healthy, dbLatencyMs: Math.max(0, dbStatus.latencyMs),
-    wsConnections: wsStats.totalConnections ?? 0,
+    wsConnections: (wsStats as any).wsConnections ?? (wsStats as any).totalConnections ?? 0,
     ordersPerSec: (engineStats.ordersPerSecond ?? 0).toFixed(2),
     tradesPerSec: (engineStats.tradesPerSecond ?? 0).toFixed(2),
     matchingLatencyUs: (engineStats.avgMatchingLatencyUs ?? 0).toFixed(2),

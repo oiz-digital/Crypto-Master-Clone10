@@ -29,7 +29,7 @@ export default function ApiKeysPage() {
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newKeyName) return;
-    createKey.mutate({ data: { name: newKeyName } }, {
+    createKey.mutate({ data: { name: newKeyName, permissions: [] } }, {
       onSuccess: (data: any) => {
         setCreatedKeyData({ key: data.key, secret: data.secret });
         setNewKeyName("");
@@ -41,7 +41,7 @@ export default function ApiKeysPage() {
 
   const handleDelete = (id: string) => {
     if (!confirm("Delete this API key? This cannot be undone.")) return;
-    deleteKey.mutate({ id }, {
+    deleteKey.mutate({ keyId: id }, {
       onSuccess: () => {
         toast({ title: "API key deleted" });
         queryClient.invalidateQueries({ queryKey: ["/api/v1/user/api-keys"] });

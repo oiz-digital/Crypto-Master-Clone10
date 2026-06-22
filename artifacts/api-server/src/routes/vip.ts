@@ -17,15 +17,15 @@ router.get("/leaderboard", async (req, res) => {
     .select({
       userId: userVipTable.userId,
       vipLevel: userVipTable.vipLevel,
-      monthlyVolume: userVipTable.monthlyVolume,
-      totalVolume: userVipTable.totalVolume,
+      thirtyDayVolume: userVipTable.thirtyDayVolume,
+      lifetimeVolume: userVipTable.lifetimeVolume,
       email: usersTable.email,
       firstName: usersTable.firstName,
       lastName: usersTable.lastName,
     })
     .from(userVipTable)
     .leftJoin(usersTable, eq(userVipTable.userId, usersTable.id))
-    .orderBy(desc(userVipTable.totalVolume))
+    .orderBy(desc(userVipTable.lifetimeVolume))
     .limit(limit);
   res.json({ leaderboard: rows });
 });
@@ -33,12 +33,12 @@ router.get("/leaderboard", async (req, res) => {
 router.use(requireAuth as any);
 
 router.get("/my-vip", async (req: AuthRequest, res) => {
-  const [vip] = await db.select().from(userVipTable).where(eq(userVipTable.userId, req.user!.id));
+  const [vip] = await db.select().from(userVipTable).where(eq(userVipTable.userId, req.userId!));
   const levels = await db.select().from(vipLevelsTable).orderBy(asc(vipLevelsTable.level));
   const currentLevel = levels.find(l => l.level === (vip?.vipLevel ?? 0));
   const nextLevel = levels.find(l => l.level === (vip?.vipLevel ?? 0) + 1);
   res.json({
-    vip: vip ?? { userId: req.user!.id, vipLevel: 0, monthlyVolume: "0", totalVolume: "0" },
+    vip: vip ?? { userId: req.userId!, vipLevel: 0, thirtyDayVolume: "0", lifetimeVolume: "0" },
     currentLevel,
     nextLevel: nextLevel ?? null,
     levels,
@@ -48,16 +48,16 @@ router.get("/my-vip", async (req: AuthRequest, res) => {
 router.get("/benefits/:level", async (req: AuthRequest, res) => {
   const level = Number(req.params.level);
   const [lvl] = await db.select().from(vipLevelsTable).where(eq(vipLevelsTable.level, level));
-  if (!lvl) return res.status(404).json({ error: "Level not found" });
+  if (!lvl) return void res.status(404).json({ error: "Level not found" });
   res.json({ level: lvl });
 });
 
 router.get("/my-rank", async (req: AuthRequest, res) => {
   const all = await db
-    .select({ userId: userVipTable.userId, totalVolume: userVipTable.totalVolume })
+    .select({ userId: userVipTable.userId, lifetimeVolume: userVipTable.lifetimeVolume })
     .from(userVipTable)
-    .orderBy(desc(userVipTable.totalVolume));
-  const rank = all.findIndex(r => r.userId === req.user!.id) + 1;
+    .orderBy(desc(userVipTable.lifetimeVolume));
+  const rank = all.findIndex(r => r.userId === req.userId!) + 1;
   res.json({ rank: rank > 0 ? rank : null, total: all.length });
 });
 
@@ -67,7 +67,7 @@ router.post("/upgrade/:userId", async (req: AuthRequest, res) => {
   const { userId } = req.params;
   const { level } = req.body as { level: number };
   const [lvl] = await db.select().from(vipLevelsTable).where(eq(vipLevelsTable.level, level));
-  if (!lvl) return res.status(400).json({ error: "Invalid VIP level" });
+  if (!lvl) return void res.status(400).json({ error: "Invalid VIP level" });
   const existing = await db.select().from(userVipTable).where(eq(userVipTable.userId, userId));
   if (existing.length > 0) {
     await db.update(userVipTable).set({ vipLevel: level }).where(eq(userVipTable.userId, userId));

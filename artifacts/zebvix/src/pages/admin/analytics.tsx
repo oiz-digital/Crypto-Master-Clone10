@@ -16,15 +16,15 @@ const ChartTooltipStyle = {
 export default function AdminAnalytics() {
   const { data: analytics, isLoading } = useGetAdminAnalytics();
 
-  const revData = (analytics?.revenueHistory ?? []).map((d: any) => ({
+  const revData = ((analytics as any)?.revenueHistory ?? []).map((d: any) => ({
     ...d,
     date: typeof d.date === "string" ? d.date.slice(5) : d.date,
   }));
-  const volData = (analytics?.volumeHistory ?? []).map((d: any) => ({
+  const volData = ((analytics as any)?.volumeHistory ?? []).map((d: any) => ({
     ...d,
     date: typeof d.date === "string" ? d.date.slice(5) : d.date,
   }));
-  const topPairs = analytics?.topPairs ?? [];
+  const topPairs = (analytics as any)?.topPairs ?? [];
 
   const totalRevenue = revData.reduce((acc: number, d: any) => acc + (parseFloat(d.revenue) || 0), 0);
   const totalVolume = volData.reduce((acc: number, d: any) => acc + (parseFloat(d.volume) || 0), 0);

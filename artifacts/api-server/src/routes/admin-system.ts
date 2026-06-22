@@ -31,17 +31,17 @@ async function logAudit(p: { userId?: string; action: string; entity: string; en
 
 router.post("/emergency-stop", async (req: AuthRequest, res: Response): Promise<void> => {
   const { reason = "Emergency stop by admin" } = req.body;
-  const markets = marketRegistry.getAll();
+  const markets = marketRegistry.all();
   const halted: string[] = [];
 
-  for (const [symbol] of Object.entries(markets)) {
+  for (const m of markets) {
     try {
-      marketEngine.updateMarketStatus(symbol, "halted");
-      halted.push(symbol);
+      marketRegistry.setStatus(m.symbol, "halted");
+      halted.push(m.symbol);
     } catch { /* skip */ }
   }
 
-  wsGateway.broadcastAdmin({ type: "system_alert", payload: { event: "emergency_stop", reason, haltedMarkets: halted, timestamp: new Date().toISOString() } });
+  wsGateway.broadcastAdmin({ type: "system_alert", data: { event: "emergency_stop", reason, haltedMarkets: halted, timestamp: new Date().toISOString() } });
   await logAudit({ userId: req.userId, action: "emergency_stop", entity: "system", meta: { reason, halted: halted.length }, ip: req.ip ?? undefined, severity: "critical" });
   res.json({ message: "Emergency stop executed", haltedMarkets: halted.length, reason });
 });
@@ -50,13 +50,13 @@ router.post("/emergency-stop", async (req: AuthRequest, res: Response): Promise<
 
 router.post("/resume-all", async (req: AuthRequest, res: Response): Promise<void> => {
   const { reason = "Trading resumed by admin" } = req.body;
-  const markets = marketRegistry.getAll();
+  const markets = marketRegistry.all();
   const resumed: string[] = [];
-  for (const [symbol] of Object.entries(markets)) {
-    try { marketEngine.updateMarketStatus(symbol, "trading"); resumed.push(symbol); }
+  for (const m of markets) {
+    try { marketRegistry.setStatus(m.symbol, "trading"); resumed.push(m.symbol); }
     catch { /* skip */ }
   }
-  wsGateway.broadcastAdmin({ type: "system_alert", payload: { event: "trading_resumed", reason, resumedMarkets: resumed, timestamp: new Date().toISOString() } });
+  wsGateway.broadcastAdmin({ type: "system_alert", data: { event: "trading_resumed", reason, resumedMarkets: resumed, timestamp: new Date().toISOString() } });
   await logAudit({ userId: req.userId, action: "resume_all_trading", entity: "system", meta: { reason, resumed: resumed.length }, ip: req.ip ?? undefined });
   res.json({ message: "All markets resumed", resumedMarkets: resumed.length });
 });
@@ -70,7 +70,7 @@ router.post("/force-logout/:userId", async (req: AuthRequest, res: Response): Pr
 
   // Invalidate all sessions
   const result = await db.delete(sessionsTable).where(eq(sessionsTable.userId, uid));
-  wsGateway.broadcastAdmin({ type: "admin_action", payload: { event: "force_logout", userId: uid, email: user.email } });
+  wsGateway.broadcastAdmin({ type: "admin_action", data: { event: "force_logout", userId: uid, email: user.email } });
   await logAudit({ userId: req.userId, action: "force_logout", entity: "user", entityId: uid, meta: { email: user.email }, ip: req.ip ?? undefined });
   res.json({ message: `User ${user.email} forcefully logged out` });
 });
@@ -82,7 +82,7 @@ router.post("/force-logout-all", async (req: AuthRequest, res: Response): Promis
   const adminId = req.userId;
   // Delete all non-admin sessions
   await db.execute(sql`DELETE FROM sessions WHERE user_id != ${adminId}`);
-  wsGateway.broadcastAdmin({ type: "system_alert", payload: { event: "force_logout_all", reason, timestamp: new Date().toISOString() } });
+  wsGateway.broadcastAdmin({ type: "system_alert", data: { event: "force_logout_all", reason, timestamp: new Date().toISOString() } });
   await logAudit({ userId: req.userId, action: "force_logout_all", entity: "system", meta: { reason }, ip: req.ip ?? undefined, severity: "critical" });
   res.json({ message: "All user sessions terminated" });
 });
@@ -96,9 +96,9 @@ router.post("/broadcast", async (req: AuthRequest, res: Response): Promise<void>
   const payload = { type, title, message, severity, timestamp: new Date().toISOString(), from: "system" };
 
   if (targetUserId) {
-    wsGateway.broadcast(targetUserId, { type: "admin_broadcast", payload });
+    wsGateway.broadcastToUser(targetUserId, { type: "admin_broadcast", data: payload });
   } else {
-    wsGateway.broadcastAll({ type: "admin_broadcast", payload });
+    wsGateway.broadcast({ type: "admin_broadcast", data: payload });
   }
 
   // Also create DB notifications for all users (or specific user)
@@ -212,12 +212,12 @@ router.get("/live-sessions", async (req: AuthRequest, res: Response): Promise<vo
     lastName: usersTable.lastName,
   }).from(sessionsTable)
     .leftJoin(usersTable, eq(sessionsTable.userId, usersTable.id))
-    .where(gte(sessionsTable.expiresAt, new Date()))
+    .where(eq(sessionsTable.isActive, true))
     .orderBy(desc(sessionsTable.createdAt))
     .limit(limit).offset((page - 1) * limit);
 
   const [{ total }] = await db.select({ total: sql<number>`count(*)::int` })
-    .from(sessionsTable).where(gte(sessionsTable.expiresAt, new Date()));
+    .from(sessionsTable).where(eq(sessionsTable.isActive, true));
 
   res.json({ data: sessions, total, page, limit });
 });

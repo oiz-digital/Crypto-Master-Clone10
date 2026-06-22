@@ -11,7 +11,7 @@ import {
   coinsTable, addressBookTable,
 } from "@workspace/db";
 import { eq, and, desc, isNull, sql } from "drizzle-orm";
-import { requireAuth } from "../middlewares/auth.middleware";
+import { requireAuth, AuthRequest } from "../middlewares/auth.middleware";
 import { validateAddress } from "../blockchain/utils/address";
 import { z } from "zod";
 
@@ -30,18 +30,18 @@ const withdrawRequestSchema = z.object({
 });
 
 // POST /api/v1/withdraw/request — create a withdrawal
-router.post("/request", async (req, res) => {
+router.post("/request", async (req: AuthRequest, res) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.userId!;
     const parsed = withdrawRequestSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ error: "Validation error", details: parsed.error.issues });
+      return void res.status(400).json({ error: "Validation error", details: parsed.error.issues });
     }
     const { coin, network: networkSlug, amount, toAddress, tag, saveToAddressBook, addressLabel } = parsed.data;
 
     // Validate coin
     const [coinRow] = await db.select().from(coinsTable).where(eq(coinsTable.symbol, coin));
-    if (!coinRow?.isActive) return res.status(404).json({ error: "Coin not found or inactive" });
+    if (!coinRow?.isActive) return void res.status(404).json({ error: "Coin not found or inactive" });
 
     // Validate network
     const [network] = await db
@@ -49,10 +49,10 @@ router.post("/request", async (req, res) => {
       .from(blockchainNetworksTable)
       .where(and(eq(blockchainNetworksTable.slug, networkSlug), isNull(blockchainNetworksTable.deletedAt)));
     if (!network?.isActive || network.isMaintenanceMode) {
-      return res.status(400).json({ error: "Network unavailable or in maintenance" });
+      return void res.status(400).json({ error: "Network unavailable or in maintenance" });
     }
     if (!network.isWithdrawalEnabled) {
-      return res.status(400).json({ error: "Withdrawals disabled for this network" });
+      return void res.status(400).json({ error: "Withdrawals disabled for this network" });
     }
 
     // Validate coin on network
@@ -66,12 +66,12 @@ router.post("/request", async (req, res) => {
         eq(coinNetworksTable.isWithdrawalEnabled, true),
         isNull(coinNetworksTable.deletedAt),
       ));
-    if (!coinNet) return res.status(400).json({ error: "Withdrawals not supported for this coin on this network" });
+    if (!coinNet) return void res.status(400).json({ error: "Withdrawals not supported for this coin on this network" });
 
     // Validate address
     const addrValidation = await validateAddress(network.slug, toAddress, tag);
     if (!addrValidation.isValid) {
-      return res.status(400).json({ error: addrValidation.error ?? "Invalid withdrawal address" });
+      return void res.status(400).json({ error: addrValidation.error ?? "Invalid withdrawal address" });
     }
 
     // Check blacklist
@@ -82,21 +82,21 @@ router.post("/request", async (req, res) => {
         eq(addressBookTable.address, toAddress),
         eq(addressBookTable.status, "blacklist"),
       ));
-    if (blacklisted) return res.status(400).json({ error: "Address is blacklisted" });
+    if (blacklisted) return void res.status(400).json({ error: "Address is blacklisted" });
 
     // Parse amount
     const amountNum = parseFloat(amount);
     if (isNaN(amountNum) || amountNum <= 0) {
-      return res.status(400).json({ error: "Invalid amount" });
+      return void res.status(400).json({ error: "Invalid amount" });
     }
     const minAmt = parseFloat(coinNet.withdrawalMinAmount ?? "0");
     if (amountNum < minAmt) {
-      return res.status(400).json({ error: `Minimum withdrawal is ${minAmt} ${coin}` });
+      return void res.status(400).json({ error: `Minimum withdrawal is ${minAmt} ${coin}` });
     }
     if (coinNet.withdrawalMaxAmount) {
       const maxAmt = parseFloat(coinNet.withdrawalMaxAmount);
       if (amountNum > maxAmt) {
-        return res.status(400).json({ error: `Maximum withdrawal is ${maxAmt} ${coin}` });
+        return void res.status(400).json({ error: `Maximum withdrawal is ${maxAmt} ${coin}` });
       }
     }
 
@@ -106,7 +106,7 @@ router.post("/request", async (req, res) => {
       ? (amountNum * feeFixed) / 100
       : feeFixed;
     const netAmount = amountNum - fee;
-    if (netAmount <= 0) return res.status(400).json({ error: "Amount too small after fees" });
+    if (netAmount <= 0) return void res.status(400).json({ error: "Amount too small after fees" });
 
     // Check balance
     const [wallet] = await db
@@ -119,7 +119,7 @@ router.post("/request", async (req, res) => {
       ));
     const available = parseFloat(wallet?.available ?? "0");
     if (available < amountNum) {
-      return res.status(400).json({ error: "Insufficient balance" });
+      return void res.status(400).json({ error: "Insufficient balance" });
     }
 
     // Risk score: basic — flag high-value withdrawals
@@ -190,9 +190,9 @@ router.post("/request", async (req, res) => {
 });
 
 // GET /api/v1/withdraw/history — user withdrawal history
-router.get("/history", async (req, res) => {
+router.get("/history", async (req: AuthRequest, res) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.userId!;
     const limit = Math.min(parseInt(String(req.query.limit ?? "50")), 200);
     const offset = parseInt(String(req.query.offset ?? "0"));
 
@@ -212,14 +212,14 @@ router.get("/history", async (req, res) => {
 });
 
 // GET /api/v1/withdraw/:id — single withdrawal
-router.get("/:id", async (req, res) => {
+router.get("/:id", async (req: AuthRequest, res) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.userId!;
     const [withdrawal] = await db
       .select()
       .from(withdrawalRequestsTable)
       .where(and(eq(withdrawalRequestsTable.id, req.params.id), eq(withdrawalRequestsTable.userId, userId)));
-    if (!withdrawal) return res.status(404).json({ error: "Withdrawal not found" });
+    if (!withdrawal) return void res.status(404).json({ error: "Withdrawal not found" });
 
     let confirmation = null;
     if (withdrawal.txHash) {
@@ -238,18 +238,18 @@ router.get("/:id", async (req, res) => {
 });
 
 // POST /api/v1/withdraw/:id/cancel — cancel pending withdrawal
-router.post("/:id/cancel", async (req, res) => {
+router.post("/:id/cancel", async (req: AuthRequest, res) => {
   try {
-    const userId = req.user!.id;
+    const userId = req.userId!;
     const [withdrawal] = await db
       .select()
       .from(withdrawalRequestsTable)
       .where(and(eq(withdrawalRequestsTable.id, req.params.id), eq(withdrawalRequestsTable.userId, userId)));
-    if (!withdrawal) return res.status(404).json({ error: "Withdrawal not found" });
+    if (!withdrawal) return void res.status(404).json({ error: "Withdrawal not found" });
 
     const cancellable = ["pending", "security_check"];
     if (!cancellable.includes(withdrawal.status)) {
-      return res.status(400).json({ error: `Cannot cancel withdrawal in status: ${withdrawal.status}` });
+      return void res.status(400).json({ error: `Cannot cancel withdrawal in status: ${withdrawal.status}` });
     }
 
     await db.update(withdrawalRequestsTable)

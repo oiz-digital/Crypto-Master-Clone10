@@ -23,8 +23,8 @@ import {
 } from "lucide-react";
 
 function OrderBook({ symbol }: { symbol: string }) {
-  const { data: book, isLoading } = useGetOrderBook(symbol, undefined, { query: { enabled: !!symbol, refetchInterval: 2000 } });
-  const { data: ticker } = useGetTicker(symbol, { query: { enabled: !!symbol } });
+  const { data: book, isLoading } = useGetOrderBook(symbol, undefined, { query: { enabled: !!symbol, refetchInterval: 2000 } as any });
+  const { data: ticker } = useGetTicker(symbol, { query: { enabled: !!symbol } as any });
 
   if (isLoading) return (
     <div className="p-3 space-y-0.5">
@@ -86,7 +86,7 @@ function OrderBook({ symbol }: { symbol: string }) {
 }
 
 function RecentTrades({ symbol }: { symbol: string }) {
-  const { data: trades, isLoading } = useGetRecentTrades(symbol, undefined, { query: { enabled: !!symbol, refetchInterval: 2000 } });
+  const { data: trades, isLoading } = useGetRecentTrades(symbol, undefined, { query: { enabled: !!symbol, refetchInterval: 2000 } as any });
   return (
     <div className="h-full flex flex-col text-[11px] font-mono">
       <div className="grid grid-cols-3 text-muted-foreground px-3 py-1.5 border-b border-border/50 text-[10px] font-medium uppercase tracking-wider">
@@ -195,7 +195,7 @@ function OrderForm({ symbol, ticker }: { symbol: string; ticker: any }) {
   const [stopPrice, setStopPrice] = useState("");
   const [tif, setTif] = useState("GTC");
 
-  const { data: wallet } = useGetWalletBalances({ query: { enabled: !!user } });
+  const { data: wallet } = useGetWalletBalances({ query: { enabled: !!user } as any });
   const placeOrder = usePlaceOrder({
     mutation: {
       onSuccess: () => {
@@ -235,9 +235,9 @@ function OrderForm({ symbol, ticker }: { symbol: string; ticker: any }) {
         symbol,
         side,
         type: orderType,
-        quantity: parseFloat(quantity),
-        price: orderType === "market" ? undefined : parseFloat(price),
-        timeInForce: tif,
+        quantity: quantity,
+        price: orderType === "market" ? undefined : price || undefined,
+        timeInForce: tif as any,
       },
     });
   }
@@ -369,7 +369,7 @@ function OrderForm({ symbol, ticker }: { symbol: string; ticker: any }) {
 function OpenOrdersTable({ symbol }: { symbol: string }) {
   const { user } = useAuth();
   const qc = useQueryClient();
-  const { data: orders, isLoading } = useListOpenOrders({ symbol }, { query: { enabled: !!user } });
+  const { data: orders, isLoading } = useListOpenOrders({ symbol }, { query: { enabled: !!user } as any });
   const cancel = useCancelOrder({
     mutation: { onSuccess: () => qc.invalidateQueries({ queryKey: getListOpenOrdersQueryKey() }) },
   });
@@ -416,7 +416,7 @@ function OpenOrdersTable({ symbol }: { symbol: string }) {
 
 function OrderHistoryTable() {
   const { user } = useAuth();
-  const { data, isLoading } = useListOrderHistory(undefined, { query: { enabled: !!user } });
+  const { data, isLoading } = useListOrderHistory(undefined, { query: { enabled: !!user } as any });
   if (!user) return <div className="text-center text-muted-foreground py-6 text-xs">Login to view order history</div>;
   if (isLoading) return <div className="p-3 space-y-1">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}</div>;
   const list = (data as any)?.data ?? [];
@@ -459,7 +459,7 @@ function OrderHistoryTable() {
 
 function TradeHistoryTable() {
   const { user } = useAuth();
-  const { data, isLoading } = useListTradeHistory(undefined, { query: { enabled: !!user } });
+  const { data, isLoading } = useListTradeHistory(undefined, { query: { enabled: !!user } as any });
   if (!user) return <div className="text-center text-muted-foreground py-6 text-xs">Login to view trade history</div>;
   if (isLoading) return <div className="p-3 space-y-1">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-6 w-full" />)}</div>;
   const list = (data as any)?.data ?? [];
@@ -500,7 +500,7 @@ function TradeHistoryTable() {
 
 function WalletAssets({ symbol }: { symbol: string }) {
   const { user } = useAuth();
-  const { data: wallet } = useGetWalletBalances({ query: { enabled: !!user } });
+  const { data: wallet } = useGetWalletBalances({ query: { enabled: !!user } as any });
   const baseCoin = symbol.replace("USDT", "");
   const spot = (wallet as any)?.spot ?? [];
   if (!user) return <div className="text-center text-muted-foreground py-6 text-xs">Login to view assets</div>;
@@ -528,7 +528,7 @@ function WalletAssets({ symbol }: { symbol: string }) {
 export default function TradePage() {
   const { symbol = "BTCUSDT" } = useParams();
   const sym = symbol.toUpperCase();
-  const { data: ticker } = useGetTicker(sym, { query: { refetchInterval: 2000 } });
+  const { data: ticker } = useGetTicker(sym, { query: { refetchInterval: 2000 } as any });
   const { data: pairs } = useListPairs();
   const [bottomTab, setBottomTab] = useState<"open" | "history" | "trades">("open");
   const [rightTab, setRightTab] = useState<"book" | "trades" | "assets">("book");

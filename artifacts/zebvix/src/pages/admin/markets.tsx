@@ -35,7 +35,7 @@ export default function AdminMarkets() {
 
   const handleCreateCoin = (e: React.FormEvent) => {
     e.preventDefault();
-    createCoin.mutate({ data: { symbol: coinSymbol, name: coinName, decimals: parseInt(coinDecimals) || 8 } }, {
+    createCoin.mutate({ data: { symbol: coinSymbol, name: coinName } }, {
       onSuccess: () => {
         toast({ title: "Coin added successfully" });
         setCoinModal(false);

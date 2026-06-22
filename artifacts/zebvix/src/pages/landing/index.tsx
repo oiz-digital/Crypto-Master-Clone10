@@ -35,7 +35,7 @@ const ROADMAP = [
 export default function LandingPage() {
   const { data: overview, isLoading: loadingOverview } = useGetMarketOverview();
   const { data: trending, isLoading: loadingTrending } = useGetTrendingCoins();
-  const { data: tickers, isLoading: loadingTickers } = useListTickers({ query: { refetchInterval: 5000 } });
+  const { data: tickers, isLoading: loadingTickers } = useListTickers({ query: { refetchInterval: 5000 } as any });
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [email, setEmail] = useState("");
 

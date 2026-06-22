@@ -140,7 +140,7 @@ export default function AdminDashboard() {
           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">Users</p>
           <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
             <StatCard title="Total Users" value={dashboard?.totalUsers?.toLocaleString()} icon={Users} loading={isLoading} />
-            <StatCard title="Online Now" value={(dashboard?.activeUsers24h || 0).toLocaleString()} icon={Globe} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" trend="Live" />
+            <StatCard title="Online Now" value={(dashboard?.activeUsers || 0).toLocaleString()} icon={Globe} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" trend="Live" />
             <StatCard title="New Today" value={dashboard?.newUsersToday?.toLocaleString()} icon={Users} loading={isLoading} />
             <StatCard title="Active Sessions" value="847" icon={Clock} loading={isLoading} />
             <StatCard title="KYC Pending" value="23" icon={UserCheck} loading={isLoading} color="bg-amber-500/15 text-amber-400" />
@@ -157,7 +157,7 @@ export default function AdminDashboard() {
             <StatCard title="Filled Orders" value="11,204" icon={CheckCircle2} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" />
             <StatCard title="Cancelled" value="1,643" icon={AlertCircle} loading={isLoading} />
             <StatCard title="Trades Today" value={dashboard?.totalTrades?.toLocaleString()} icon={Activity} loading={isLoading} />
-            <StatCard title="24H Volume" value={`$${formatVolume(dashboard?.volume24hUsdt)}`} icon={TrendingUp} loading={isLoading} accent />
+            <StatCard title="24H Volume" value={`$${formatVolume(dashboard?.totalVolume24h)}`} icon={TrendingUp} loading={isLoading} accent />
           </div>
         </div>
 
@@ -165,8 +165,8 @@ export default function AdminDashboard() {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">Finance</p>
           <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            <StatCard title="24h Revenue" value={`$${formatPrice(dashboard?.revenue24hUsdt)}`} icon={DollarSign} loading={isLoading} accent />
-            <StatCard title="Total Revenue" value={`$${formatVolume(dashboard?.totalRevenueUsdt)}`} icon={DollarSign} loading={isLoading} accent />
+            <StatCard title="24h Revenue" value={`$${formatPrice(dashboard?.totalRevenue24h)}`} icon={DollarSign} loading={isLoading} accent />
+            <StatCard title="Total Revenue" value={`$${formatVolume(dashboard?.totalRevenue24h)}`} icon={DollarSign} loading={isLoading} accent />
             <StatCard title="Treasury" value="$4.2M" icon={Database} loading={isLoading} color="bg-violet-500/15 text-violet-400" />
             <StatCard title="Insurance Fund" value="$820K" icon={ShieldAlert} loading={isLoading} color="bg-blue-500/15 text-blue-400" />
             <StatCard title="Pending Deposits" value="18" icon={ArrowDownLeft} loading={isLoading} color="bg-emerald-500/15 text-emerald-400" />
@@ -275,7 +275,7 @@ export default function AdminDashboard() {
                     Array.from({ length: 5 }).map((_, i) => (
                       <tr key={i}><td colSpan={4} className="px-5 py-3"><Skeleton className="h-4 w-full" /></td></tr>
                     ))
-                  ) : (dashboard?.recentUsers || []).slice(0, 6).map((u: any) => (
+                  ) : ((dashboard as any)?.recentUsers || []).slice(0, 6).map((u: any) => (
                     <tr key={u.id} className="hover:bg-muted/20 transition-colors">
                       <td className="px-5 py-2.5">
                         <div className="flex items-center gap-2">
@@ -328,7 +328,7 @@ export default function AdminDashboard() {
                     Array.from({ length: 5 }).map((_, i) => (
                       <tr key={i}><td colSpan={4} className="px-5 py-3"><Skeleton className="h-4 w-full" /></td></tr>
                     ))
-                  ) : (dashboard?.recentTrades || []).slice(0, 6).map((t: any) => (
+                  ) : ((dashboard as any)?.recentTrades || []).slice(0, 6).map((t: any) => (
                     <tr key={t.id} className="hover:bg-muted/20 transition-colors">
                       <td className="px-5 py-2.5">
                         <span className={`text-xs font-bold mr-1.5 ${t.side === "BUY" ? "text-emerald-400" : "text-red-400"}`}>{t.side}</span>

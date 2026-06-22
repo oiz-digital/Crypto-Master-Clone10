@@ -16,7 +16,7 @@ router.get("/masters", async (req, res) => {
 
 router.get("/masters/:id", async (req, res) => {
   const [master] = await db.select().from(masterTradersTable).where(eq(masterTradersTable.id, req.params.id));
-  if (!master) return res.status(404).json({ error: "Trader not found" });
+  if (!master) return void res.status(404).json({ error: "Trader not found" });
   res.json({ master });
 });
 
@@ -24,7 +24,7 @@ router.use(requireAuth as any);
 
 router.get("/subscriptions", async (req: AuthRequest, res) => {
   const subs = await db.select().from(copySubscriptionsTable)
-    .where(eq(copySubscriptionsTable.followerId, req.user!.id))
+    .where(eq(copySubscriptionsTable.followerId, req.userId!))
     .orderBy(desc(copySubscriptionsTable.createdAt));
   res.json({ subscriptions: subs });
 });
@@ -39,19 +39,19 @@ router.post("/subscribe", async (req: AuthRequest, res) => {
   }).parse(req.body);
 
   const existing = await db.select().from(copySubscriptionsTable)
-    .where(and(eq(copySubscriptionsTable.followerId, req.user!.id), eq(copySubscriptionsTable.masterId, body.masterId)));
-  if (existing.length > 0) return res.status(409).json({ error: "Already following this trader" });
+    .where(and(eq(copySubscriptionsTable.followerId, req.userId!), eq(copySubscriptionsTable.masterId, body.masterId)));
+  if (existing.length > 0) return void res.status(409).json({ error: "Already following this trader" });
 
   const [sub] = await db.insert(copySubscriptionsTable).values({
-    followerId: req.user!.id, ...body,
+    followerId: req.userId!, ...body,
   }).returning();
   res.json({ subscription: sub });
 });
 
 router.post("/stop/:id", async (req: AuthRequest, res) => {
   const [sub] = await db.select().from(copySubscriptionsTable)
-    .where(and(eq(copySubscriptionsTable.id, req.params.id), eq(copySubscriptionsTable.followerId, req.user!.id)));
-  if (!sub) return res.status(404).json({ error: "Subscription not found" });
+    .where(and(eq(copySubscriptionsTable.id, req.params.id), eq(copySubscriptionsTable.followerId, req.userId!)));
+  if (!sub) return void res.status(404).json({ error: "Subscription not found" });
 
   const [updated] = await db.update(copySubscriptionsTable)
     .set({ status: "stopped", stoppedAt: new Date(), updatedAt: new Date() })
@@ -68,11 +68,11 @@ router.post("/register-as-master", async (req: AuthRequest, res) => {
     riskLevel: z.enum(["low", "medium", "high"]).default("medium"),
   }).parse(req.body);
 
-  const exists = await db.select().from(masterTradersTable).where(eq(masterTradersTable.userId, req.user!.id));
-  if (exists.length > 0) return res.status(409).json({ error: "Already registered as master trader" });
+  const exists = await db.select().from(masterTradersTable).where(eq(masterTradersTable.userId, req.userId!));
+  if (exists.length > 0) return void res.status(409).json({ error: "Already registered as master trader" });
 
   const [master] = await db.insert(masterTradersTable).values({
-    userId: req.user!.id, ...body,
+    userId: req.userId!, ...body,
   }).returning();
   res.json({ master });
 });

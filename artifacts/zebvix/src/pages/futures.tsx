@@ -48,7 +48,7 @@ export default function FuturesPage() {
   }
 
   async function openPosition() {
-    if (!size || !margin) return toast({ title: "Fill in size and margin", variant: "destructive" });
+    if (!size || !margin) { toast({ title: "Fill in size and margin", variant: "destructive" }); return; }
     setSubmitting(true);
     try {
       await apiClient.post("/api/v1/futures/positions", {

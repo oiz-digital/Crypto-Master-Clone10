@@ -10,7 +10,7 @@ router.use(requireAuth as any);
 
 router.get("/", async (req: AuthRequest, res) => {
   const alerts = await db.select().from(priceAlertsTable)
-    .where(eq(priceAlertsTable.userId, req.user!.id))
+    .where(eq(priceAlertsTable.userId, req.userId!))
     .orderBy(desc(priceAlertsTable.createdAt));
   res.json({ alerts });
 });
@@ -26,14 +26,14 @@ router.post("/", async (req: AuthRequest, res) => {
   }).parse(req.body);
 
   const [alert] = await db.insert(priceAlertsTable).values({
-    userId: req.user!.id, ...body, channels: body.channels,
+    userId: req.userId!, ...body, channels: body.channels,
   }).returning();
   res.json({ alert });
 });
 
 router.delete("/:id", async (req: AuthRequest, res) => {
   await db.update(priceAlertsTable).set({ isActive: false, updatedAt: new Date() })
-    .where(and(eq(priceAlertsTable.id, req.params.id), eq(priceAlertsTable.userId, req.user!.id)));
+    .where(and(eq(priceAlertsTable.id, req.params.id), eq(priceAlertsTable.userId, req.userId!)));
   res.json({ success: true });
 });
 

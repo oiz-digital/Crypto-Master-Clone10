@@ -84,7 +84,7 @@ router.post("/earn/products", async (req: AuthRequest, res) => {
     autoRenew: z.boolean().default(false), earlyRedemptionPenalty: z.string().default("0"),
   }).parse(req.body);
   const [product] = await db.insert(earnProductsTable).values(body).returning();
-  await audit({ userId: req.user?.id, action: "create", entity: "earn_product", entityId: product.id, after: body });
+  await audit({ userId: req.userId, action: "create", entity: "earn_product", entityId: product.id, after: body });
   res.json({ product });
 });
 
@@ -274,7 +274,7 @@ router.patch("/vip/users/:userId", async (req: AuthRequest, res) => {
   const existing = await db.select().from(userVipTable).where(eq(userVipTable.userId, req.params.userId));
   if (existing.length === 0) {
     const [created] = await db.insert(userVipTable).values({ userId: req.params.userId, ...body, upgradeAt: new Date() }).returning();
-    return res.json({ vip: created });
+    return void res.json({ vip: created });
   }
   const [updated] = await db.update(userVipTable).set({ ...body, upgradeAt: new Date(), updatedAt: new Date() })
     .where(eq(userVipTable.userId, req.params.userId)).returning();

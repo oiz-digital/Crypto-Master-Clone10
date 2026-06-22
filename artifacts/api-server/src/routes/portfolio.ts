@@ -8,7 +8,7 @@ const router = Router();
 router.use(requireAuth as any);
 
 router.get("/overview", async (req: AuthRequest, res) => {
-  const userId = req.user!.id;
+  const userId = req.userId!;
   const [latest] = await db.select().from(portfolioStatisticsTable)
     .where(eq(portfolioStatisticsTable.userId, userId))
     .orderBy(desc(portfolioStatisticsTable.snapshotDate)).limit(1);
@@ -31,7 +31,7 @@ router.get("/overview", async (req: AuthRequest, res) => {
 
 router.get("/history", async (req: AuthRequest, res) => {
   const history = await db.select().from(portfolioStatisticsTable)
-    .where(eq(portfolioStatisticsTable.userId, req.user!.id))
+    .where(eq(portfolioStatisticsTable.userId, req.userId!))
     .orderBy(desc(portfolioStatisticsTable.snapshotDate)).limit(90);
   res.json({ history });
 });

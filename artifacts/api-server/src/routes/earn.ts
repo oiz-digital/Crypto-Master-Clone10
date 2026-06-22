@@ -20,7 +20,7 @@ router.use(requireAuth as any);
 // GET /api/v1/earn/subscriptions
 router.get("/subscriptions", async (req: AuthRequest, res) => {
   const subs = await db.select().from(earnSubscriptionsTable)
-    .where(eq(earnSubscriptionsTable.userId, req.user!.id))
+    .where(eq(earnSubscriptionsTable.userId, req.userId!))
     .orderBy(desc(earnSubscriptionsTable.createdAt));
   res.json({ subscriptions: subs });
 });
@@ -34,13 +34,13 @@ router.post("/subscribe", async (req: AuthRequest, res) => {
   }).parse(req.body);
 
   const [product] = await db.select().from(earnProductsTable).where(eq(earnProductsTable.id, body.productId));
-  if (!product || !product.isActive) return res.status(404).json({ error: "Product not found or inactive" });
+  if (!product || !product.isActive) return void res.status(404).json({ error: "Product not found or inactive" });
 
   const maturityDate = product.durationDays
     ? new Date(Date.now() + product.durationDays * 86400000) : null;
 
   const [sub] = await db.insert(earnSubscriptionsTable).values({
-    userId: req.user!.id, productId: body.productId,
+    userId: req.userId!, productId: body.productId,
     amount: body.amount, autoRenew: body.autoRenew,
     maturityDate: maturityDate ?? undefined,
   }).returning();
@@ -50,8 +50,8 @@ router.post("/subscribe", async (req: AuthRequest, res) => {
 // POST /api/v1/earn/redeem/:id
 router.post("/redeem/:id", async (req: AuthRequest, res) => {
   const [sub] = await db.select().from(earnSubscriptionsTable)
-    .where(and(eq(earnSubscriptionsTable.id, req.params.id), eq(earnSubscriptionsTable.userId, req.user!.id)));
-  if (!sub) return res.status(404).json({ error: "Subscription not found" });
+    .where(and(eq(earnSubscriptionsTable.id, req.params.id), eq(earnSubscriptionsTable.userId, req.userId!)));
+  if (!sub) return void res.status(404).json({ error: "Subscription not found" });
 
   const [updated] = await db.update(earnSubscriptionsTable)
     .set({ status: "redeemed", redeemedAt: new Date(), updatedAt: new Date() })

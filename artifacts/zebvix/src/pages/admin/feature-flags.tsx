@@ -300,7 +300,7 @@ export default function AdminFeatureFlagsPage() {
                   <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-2">
                     <span>{CATEGORY_ICONS[category] ?? '🏷️'}</span>
                     {category}
-                    <Badge variant="outline" className="text-xs">{(catFlags as any[]).filter((f: any) => f.enabled).length}/{catFlags.length} on</Badge>
+                    <Badge variant="outline" className="text-xs">{(catFlags as any[]).filter((f: any) => f.enabled).length}/{(catFlags as any[]).length} on</Badge>
                     {category === 'maintenance' && (catFlags as any[]).some((f: any) => f.enabled) && (
                       <Badge variant="destructive" className="text-xs">ACTIVE</Badge>
                     )}

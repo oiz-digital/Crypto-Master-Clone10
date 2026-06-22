@@ -95,8 +95,8 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [location] = useLocation();
 
-  const { data: wallet } = useGetWalletBalances({ query: { enabled: !!user } });
-  const { data: notificationsData } = useListNotifications(undefined, { query: { enabled: !!user } });
+  const { data: wallet } = useGetWalletBalances({ query: { enabled: !!user } as any });
+  const { data: notificationsData } = useListNotifications(undefined, { query: { enabled: !!user } as any });
 
   const unreadCount = (notificationsData as any)?.unreadCount ?? ((notificationsData as any)?.data ?? []).filter((n: any) => !n.isRead).length;
   const totalUsdt = (wallet as any)?.totalUsdtValue ?? 0;

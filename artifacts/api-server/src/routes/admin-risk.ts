@@ -100,7 +100,7 @@ router.get("/events", async (req: AuthRequest, res: Response): Promise<void> => 
 
 router.get("/users/:userId/risk", async (req: AuthRequest, res: Response): Promise<void> => {
   const uid = req.params.userId;
-  const [user] = await db.select({ id: usersTable.id, email: usersTable.email, isFrozen: usersTable.isFrozen, kycStatus: usersTable.kycStatus })
+  const [user] = await db.select({ id: usersTable.id, email: usersTable.email, status: usersTable.status, kycStatus: usersTable.kycStatus })
     .from(usersTable).where(eq(usersTable.id, uid)).limit(1);
   if (!user) { res.status(404).json({ error: "User not found" }); return; }
 

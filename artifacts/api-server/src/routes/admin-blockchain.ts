@@ -12,7 +12,7 @@ import {
   coinDetailsTable,
 } from "@workspace/db";
 import { eq, and, isNull, desc, count, sql, lt, gt, inArray } from "drizzle-orm";
-import { requireAuth, requireAdmin } from "../middlewares/auth.middleware";
+import { requireAuth, requireAdmin, AuthRequest } from "../middlewares/auth.middleware";
 import { BlockchainGateway } from "../blockchain/gateway";
 import { z } from "zod";
 
@@ -99,7 +99,7 @@ router.put("/networks/:id", async (req, res) => {
       .set({ ...updates, updatedAt: new Date() })
       .where(and(eq(blockchainNetworksTable.id, req.params.id), isNull(blockchainNetworksTable.deletedAt)))
       .returning();
-    if (!network) return res.status(404).json({ error: "Network not found" });
+    if (!network) return void res.status(404).json({ error: "Network not found" });
     res.json({ network });
   } catch (e) {
     req.log.error(e);
@@ -124,7 +124,7 @@ router.delete("/networks/:id", async (req, res) => {
 router.post("/networks/:id/toggle", async (req, res) => {
   try {
     const [net] = await db.select().from(blockchainNetworksTable).where(eq(blockchainNetworksTable.id, req.params.id));
-    if (!net) return res.status(404).json({ error: "Not found" });
+    if (!net) return void res.status(404).json({ error: "Not found" });
     const [updated] = await db.update(blockchainNetworksTable)
       .set({ isActive: !net.isActive, updatedAt: new Date() })
       .where(eq(blockchainNetworksTable.id, req.params.id))
@@ -140,7 +140,7 @@ router.post("/networks/:id/toggle", async (req, res) => {
 router.post("/networks/:id/maintenance", async (req, res) => {
   try {
     const [net] = await db.select().from(blockchainNetworksTable).where(eq(blockchainNetworksTable.id, req.params.id));
-    if (!net) return res.status(404).json({ error: "Not found" });
+    if (!net) return void res.status(404).json({ error: "Not found" });
     const [updated] = await db.update(blockchainNetworksTable)
       .set({ isMaintenanceMode: !net.isMaintenanceMode, updatedAt: new Date() })
       .where(eq(blockchainNetworksTable.id, req.params.id))
@@ -157,10 +157,10 @@ router.post("/networks/:id/ping", async (req, res) => {
   try {
     const [net] = await db.select().from(blockchainNetworksTable)
       .where(and(eq(blockchainNetworksTable.id, req.params.id), isNull(blockchainNetworksTable.deletedAt)));
-    if (!net) return res.status(404).json({ error: "Network not found" });
+    if (!net) return void res.status(404).json({ error: "Network not found" });
 
     if (!BlockchainGateway.has(net.slug) || !net.rpcUrl) {
-      return res.json({ status: "unknown", message: "No adapter or RPC configured" });
+      return void res.json({ status: "unknown", message: "No adapter or RPC configured" });
     }
 
     const adapter = BlockchainGateway.get(net.slug)!;
@@ -217,9 +217,9 @@ router.get("/deposits", async (req, res) => {
 // POST /api/v1/admin/blockchain/deposits/:id/credit — manual credit
 router.post("/deposits/:id/credit", async (req, res) => {
   try {
-    const adminId = req.user!.id;
+    const adminId = req.userId!;
     const [deposit] = await db.select().from(depositRequestsTable).where(eq(depositRequestsTable.id, req.params.id));
-    if (!deposit) return res.status(404).json({ error: "Deposit not found" });
+    if (!deposit) return void res.status(404).json({ error: "Deposit not found" });
 
     await db.update(depositRequestsTable).set({
       status: "credited",
@@ -268,11 +268,11 @@ router.get("/withdrawals", async (req, res) => {
 // POST /api/v1/admin/blockchain/withdrawals/:id/approve
 router.post("/withdrawals/:id/approve", async (req, res) => {
   try {
-    const adminId = req.user!.id;
+    const adminId = req.userId!;
     const [wr] = await db.select().from(withdrawalRequestsTable).where(eq(withdrawalRequestsTable.id, req.params.id));
-    if (!wr) return res.status(404).json({ error: "Withdrawal not found" });
+    if (!wr) return void res.status(404).json({ error: "Withdrawal not found" });
     if (!["admin_review", "security_check"].includes(wr.status)) {
-      return res.status(400).json({ error: `Cannot approve withdrawal in status: ${wr.status}` });
+      return void res.status(400).json({ error: `Cannot approve withdrawal in status: ${wr.status}` });
     }
     await db.update(withdrawalRequestsTable).set({
       status: "approved",
@@ -290,9 +290,9 @@ router.post("/withdrawals/:id/approve", async (req, res) => {
 // POST /api/v1/admin/blockchain/withdrawals/:id/reject
 router.post("/withdrawals/:id/reject", async (req, res) => {
   try {
-    const adminId = req.user!.id;
+    const adminId = req.userId!;
     const [wr] = await db.select().from(withdrawalRequestsTable).where(eq(withdrawalRequestsTable.id, req.params.id));
-    if (!wr) return res.status(404).json({ error: "Withdrawal not found" });
+    if (!wr) return void res.status(404).json({ error: "Withdrawal not found" });
     await db.update(withdrawalRequestsTable).set({
       status: "rejected",
       rejectedReason: req.body.reason ?? "Rejected by admin",
@@ -354,7 +354,7 @@ router.put("/treasury/:id", async (req, res) => {
       .set({ ...updates, updatedAt: new Date() })
       .where(and(eq(blockchainTreasuryWalletsTable.id, req.params.id), isNull(blockchainTreasuryWalletsTable.deletedAt)))
       .returning();
-    if (!wallet) return res.status(404).json({ error: "Wallet not found" });
+    if (!wallet) return void res.status(404).json({ error: "Wallet not found" });
     res.json({ wallet });
   } catch (e) {
     req.log.error(e);

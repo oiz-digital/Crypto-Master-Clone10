@@ -34,7 +34,7 @@ export default function DashboardPage() {
   const { data: wallet, isLoading: loadingWallet } = useGetWalletBalances();
   const { data: ordersData, isLoading: loadingOrders } = useListOrderHistory({ limit: 5 });
   const { data: tradesData, isLoading: loadingTrades } = useListTradeHistory({ limit: 5 });
-  const { data: tickersData } = useListTickers({ query: { refetchInterval: 5000 } });
+  const { data: tickersData } = useListTickers({ query: { refetchInterval: 5000 } as any });
   const { data: notificationsData } = useListNotifications({ limit: 5 });
 
   const topTickers = (Array.isArray(tickersData) ? tickersData : []).slice(0, 6);

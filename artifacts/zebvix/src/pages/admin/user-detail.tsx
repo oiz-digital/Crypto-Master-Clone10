@@ -42,12 +42,12 @@ export default function AdminUserDetail() {
     if (user) {
       setRole(user.role);
       setStatus(user.status);
-      setKycLevel(user.kycLevel);
+      setKycLevel(user.kycStatus ?? "none");
     }
   }, [user]);
 
   const handleSave = () => {
-    updateUser.mutate({ id: id!, data: { role: role as any, status: status as any, kycLevel: kycLevel as any } }, {
+    updateUser.mutate({ userId: id!, data: { role: role as any, status: status as any, kycStatus: kycLevel as any } }, {
       onSuccess: () => {
         toast({ title: "User updated successfully" });
         queryClient.invalidateQueries({ queryKey: ["/api/v1/admin/users", id] });
@@ -118,7 +118,7 @@ export default function AdminUserDetail() {
                 <InfoField icon={Mail} label="Email" value={user.email} />
                 <InfoField icon={Phone} label="Phone" value={user.phone} />
                 <InfoField icon={Calendar} label="Joined" value={formatDate(user.createdAt)} />
-                <InfoField icon={Hash} label="Referral Code" value={<span className="font-mono">{user.referralCode}</span>} />
+                <InfoField icon={Hash} label="Referral Code" value={<span className="font-mono">{(user as any).referralCode}</span>} />
               </CardContent>
             </Card>
 

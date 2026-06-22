@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { UserProfile } from '@workspace/api-client-react/src/generated/api.schemas';
+import { UserProfile } from '@workspace/api-client-react';
 
 interface AuthState {
   accessToken: string | null;

@@ -31,14 +31,14 @@ export default function AdminSettings() {
     if (settings) {
       setFormData({
         exchangeName: settings.exchangeName,
-        supportEmail: settings.supportEmail,
-        makerFeePercent: settings.makerFeePercent.toString(),
-        takerFeePercent: settings.takerFeePercent.toString(),
+        supportEmail: settings.supportEmail ?? "",
+        makerFeePercent: settings.defaultMakerFee ?? "0",
+        takerFeePercent: settings.defaultTakerFee ?? "0",
         maintenanceMode: settings.maintenanceMode,
         registrationEnabled: settings.registrationEnabled,
         tradingEnabled: settings.tradingEnabled,
-        referralEnabled: settings.referralEnabled,
-        referralRewardPercent: settings.referralRewardPercent.toString(),
+        referralEnabled: settings.referralEnabled ?? false,
+        referralRewardPercent: settings.referralRewardPercent ?? "0",
       });
     }
   }, [settings]);
@@ -48,9 +48,9 @@ export default function AdminSettings() {
     updateSettings.mutate({
       data: {
         ...formData,
-        makerFeePercent: parseFloat(formData.makerFeePercent),
-        takerFeePercent: parseFloat(formData.takerFeePercent),
-        referralRewardPercent: parseFloat(formData.referralRewardPercent),
+        defaultMakerFee: formData.makerFeePercent,
+        defaultTakerFee: formData.takerFeePercent,
+        referralRewardPercent: formData.referralRewardPercent,
       }
     }, {
       onSuccess: () => toast({ title: "Settings saved successfully" }),

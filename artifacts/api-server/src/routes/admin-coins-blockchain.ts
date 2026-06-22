@@ -9,7 +9,7 @@ import {
   listingRequestsTable,
 } from "@workspace/db";
 import { eq, and, isNull, desc, asc } from "drizzle-orm";
-import { requireAuth, requireAdmin } from "../middlewares/auth.middleware";
+import { requireAuth, requireAdmin, AuthRequest } from "../middlewares/auth.middleware";
 import { z } from "zod";
 
 const router = Router();
@@ -70,7 +70,7 @@ router.put("/:symbol", async (req, res) => {
       .set({ ...coinData, updatedAt: new Date() })
       .where(eq(coinsTable.symbol, symbol))
       .returning();
-    if (!coin) return res.status(404).json({ error: "Coin not found" });
+    if (!coin) return void res.status(404).json({ error: "Coin not found" });
 
     let coinDetails = null;
     if (details) {
@@ -160,7 +160,7 @@ router.put("/:symbol/networks/:id", async (req, res) => {
       .set({ ...updates, updatedAt: new Date() })
       .where(and(eq(coinNetworksTable.id, req.params.id), isNull(coinNetworksTable.deletedAt)))
       .returning();
-    if (!coinNet) return res.status(404).json({ error: "Coin network not found" });
+    if (!coinNet) return void res.status(404).json({ error: "Coin network not found" });
     res.json({ coinNetwork: coinNet });
   } catch (e) {
     req.log.error(e);
@@ -194,12 +194,12 @@ const reviewSchema = z.object({
 // POST /api/v1/admin/coin/listings/:id/review — approve or reject
 router.post("/listings/:id/review", async (req, res) => {
   try {
-    const adminId = req.user!.id;
+    const adminId = req.userId!;
     const parsed = reviewSchema.safeParse(req.body);
-    if (!parsed.success) return res.status(400).json({ error: "Validation error", details: parsed.error.issues });
+    if (!parsed.success) return void res.status(400).json({ error: "Validation error", details: parsed.error.issues });
 
     const [request] = await db.select().from(listingRequestsTable).where(eq(listingRequestsTable.id, req.params.id));
-    if (!request) return res.status(404).json({ error: "Listing request not found" });
+    if (!request) return void res.status(404).json({ error: "Listing request not found" });
 
     const newStatus = parsed.data.action === "approve" ? "approved" : "rejected";
     const [updated] = await db.update(listingRequestsTable).set({
