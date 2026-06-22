@@ -1,0 +1,670 @@
+# Zebvix Exchange Enterprise Prompt 7
+# Enterprise Futures + Margin + Earn + Copy Trading + AI Trading + P2P + Launchpad + OTC + Institutional
+
+Continue the existing Zebvix Exchange project.
+
+Do NOT regenerate previous modules.
+
+Only implement the complete Enterprise Advanced Trading Ecosystem.
+
+Everything must integrate with Prompts 1–6.
+
+Every feature must be configurable from the Admin Panel.
+
+Everything must be production-ready, enterprise-grade, scalable, secure, modular and future-proof.
+
+====================================================
+SPOT TRADING
+====================================================
+
+Enhance existing Spot Trading
+
+Professional Trading Terminal
+
+TradingView
+
+Advanced Order Types
+
+Market Statistics
+
+Multi Order Support
+
+Quick Buy
+
+Quick Sell
+
+Favorite Markets
+
+Price Alerts
+
+Market Watch
+
+Watchlist
+
+====================================================
+FUTURES TRADING
+====================================================
+
+Architecture Ready
+
+USDT Perpetual
+
+Coin Margined Placeholder
+
+Support
+
+Cross Margin
+
+Isolated Margin
+
+Long
+
+Short
+
+Leverage
+
+Liquidation Price
+
+Funding Rate
+
+Maintenance Margin
+
+Initial Margin
+
+Position Mode
+
+One Way
+
+Hedge Mode
+
+Auto Deleveraging Placeholder
+
+Insurance Fund Placeholder
+
+====================================================
+MARGIN TRADING
+====================================================
+
+Cross Margin
+
+Isolated Margin
+
+Borrow
+
+Repay
+
+Interest
+
+Liquidation
+
+Margin Ratio
+
+Collateral
+
+Risk Ratio
+
+====================================================
+COPY TRADING
+====================================================
+
+Master Trader
+
+Follower
+
+Copy Settings
+
+Maximum Investment
+
+Stop Copy
+
+Take Profit
+
+Stop Loss
+
+Performance
+
+Ranking
+
+History
+
+Commission
+
+====================================================
+AI TRADING
+====================================================
+
+Architecture Ready
+
+Strategy Marketplace
+
+AI Strategy
+
+Risk Profile
+
+Backtesting Placeholder
+
+Performance
+
+Win Rate
+
+Risk Level
+
+Simulation Mode
+
+Subscription
+
+Portfolio Allocation
+
+Strategy History
+
+====================================================
+EARN
+====================================================
+
+Flexible Earn
+
+Fixed Earn
+
+Auto Renew
+
+Daily Reward
+
+Interest Calculation
+
+Estimated Earnings
+
+Subscription
+
+Redemption
+
+Reward History
+
+====================================================
+STAKING
+====================================================
+
+Flexible
+
+Locked
+
+APY
+
+Duration
+
+Reward
+
+Early Redemption Rules
+
+History
+
+====================================================
+LAUNCHPAD
+====================================================
+
+Upcoming Projects
+
+Token Sale
+
+Whitelist
+
+Lottery Placeholder
+
+Subscription
+
+Allocation
+
+Claim
+
+History
+
+====================================================
+P2P TRADING
+====================================================
+
+Buyer
+
+Seller
+
+Escrow Placeholder
+
+Advertisements
+
+Bank Account
+
+UPI Placeholder
+
+Payment Methods
+
+Dispute Placeholder
+
+Appeal Placeholder
+
+Rating
+
+Feedback
+
+History
+
+====================================================
+OTC DESK
+====================================================
+
+RFQ Placeholder
+
+Large Orders
+
+Institutional Trading
+
+Settlement
+
+Negotiated Pricing
+
+History
+
+====================================================
+VIP PROGRAM
+====================================================
+
+VIP Levels
+
+Fee Discount
+
+Priority Support
+
+Exclusive Benefits
+
+Trading Volume
+
+VIP Dashboard
+
+====================================================
+INSTITUTIONAL ACCOUNTS
+====================================================
+
+Corporate Account
+
+Sub Accounts
+
+Team Members
+
+Role Management
+
+Account Permissions
+
+API Management
+
+Reports
+
+====================================================
+SUB ACCOUNTS
+====================================================
+
+Create
+
+Delete
+
+Permissions
+
+Transfer Funds
+
+Trading Access
+
+API Access
+
+Reports
+
+====================================================
+PORTFOLIO MANAGEMENT
+====================================================
+
+Portfolio Overview
+
+Asset Allocation
+
+Performance
+
+PnL
+
+ROI
+
+Diversification
+
+History
+
+====================================================
+RISK MANAGEMENT
+====================================================
+
+Stop Loss
+
+Take Profit
+
+Trailing Stop Placeholder
+
+Position Limits
+
+Exposure Limits
+
+Leverage Limits
+
+====================================================
+ALERTS
+====================================================
+
+Price Alert
+
+Volume Alert
+
+Liquidation Alert
+
+Position Alert
+
+Funding Alert
+
+Email
+
+SMS
+
+Browser
+
+Push Placeholder
+
+====================================================
+LEADERBOARD
+====================================================
+
+Top Traders
+
+Top Investors
+
+Top Referrals
+
+Top Volume
+
+Top Profit
+
+====================================================
+MARKET INSIGHTS
+====================================================
+
+Trending
+
+Hot Coins
+
+Sector Analysis
+
+Market News Placeholder
+
+Fear & Greed Placeholder
+
+====================================================
+ADMIN CONTROL
+====================================================
+
+Everything configurable.
+
+Enable
+
+Disable
+
+Spot
+
+Margin
+
+Futures
+
+Earn
+
+Staking
+
+Copy Trading
+
+AI Trading
+
+Launchpad
+
+P2P
+
+OTC
+
+Institutional
+
+VIP
+
+Referral
+
+Price Alerts
+
+Leverage
+
+Funding Rate
+
+Liquidation
+
+Borrow Rate
+
+Interest Rate
+
+APY
+
+Minimum Investment
+
+Maximum Investment
+
+Minimum Leverage
+
+Maximum Leverage
+
+Position Limits
+
+Risk Settings
+
+Subscription Window
+
+Launchpad Allocation
+
+P2P Limits
+
+OTC Limits
+
+====================================================
+ADMIN DASHBOARDS
+====================================================
+
+Spot Dashboard
+
+Futures Dashboard
+
+Margin Dashboard
+
+Earn Dashboard
+
+Launchpad Dashboard
+
+P2P Dashboard
+
+Copy Trading Dashboard
+
+AI Trading Dashboard
+
+Institution Dashboard
+
+VIP Dashboard
+
+====================================================
+REPORTS
+====================================================
+
+Spot Report
+
+Margin Report
+
+Futures Report
+
+Earn Report
+
+Launchpad Report
+
+Referral Report
+
+VIP Report
+
+AI Trading Report
+
+Institution Report
+
+====================================================
+DATABASE
+====================================================
+
+Create
+
+margin_accounts
+
+margin_positions
+
+borrow_history
+
+repayment_history
+
+futures_positions
+
+funding_rates
+
+copy_trading
+
+master_traders
+
+followers
+
+ai_strategies
+
+earn_products
+
+earn_subscriptions
+
+staking_products
+
+staking_history
+
+launchpad_projects
+
+launchpad_subscriptions
+
+p2p_orders
+
+p2p_ads
+
+otc_orders
+
+vip_levels
+
+institution_accounts
+
+sub_accounts
+
+portfolio_statistics
+
+price_alerts
+
+Everything
+
+UUID
+
+Indexes
+
+Foreign Keys
+
+Soft Delete
+
+Audit Fields
+
+====================================================
+REST API
+====================================================
+
+/api/v1/futures
+
+/api/v1/margin
+
+/api/v1/earn
+
+/api/v1/staking
+
+/api/v1/copy
+
+/api/v1/ai
+
+/api/v1/launchpad
+
+/api/v1/p2p
+
+/api/v1/otc
+
+/api/v1/vip
+
+/api/v1/institution
+
+/api/v1/sub-account
+
+Swagger
+
+OpenAPI
+
+====================================================
+WEBSOCKET
+====================================================
+
+Live Positions
+
+Funding Updates
+
+Portfolio Updates
+
+Liquidation Alerts
+
+Earn Rewards
+
+Launchpad Status
+
+Copy Trading Updates
+
+====================================================
+UI
+====================================================
+
+Premium Fintech UI
+
+Professional Charts
+
+Glassmorphism
+
+Dark Theme
+
+Light Theme
+
+Responsive
+
+Desktop
+
+Tablet
+
+Mobile
+
+60 FPS Animation
+
+====================================================
+IMPORTANT
+====================================================
+
+Generate enterprise production-quality code only.
+
+Do not use demo logic or fake financial calculations.
+
+All modules must integrate seamlessly with Prompts 1–6.
+
+Every module must be manageable from the Admin Panel.
+
+Maintain audit logs, role-based permissions, version history, rollback support, monitoring, analytics, and enterprise security.
+
+Keep placeholders only where real implementation depends on future regulatory approvals or external integrations.
